@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منصة مستر محمد أشرف | التاريخ</title>
+<style>
+:root{--bg:#0c0c0e;--panel:#171719;--panel2:#202023;--gold:#d6b45b;--gold2:#f0d88e;--muted:#aaa;--line:#39332a;--green:#70c49a;--red:#e17b7b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f6f2e8;font-family:Tahoma,Arial,sans-serif}
+header{padding:22px 5%;background:linear-gradient(120deg,#111,#282116);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0;color:var(--gold2);font-size:24px}header p{margin:7px 0 0;color:#c7c0b1;font-size:13px}
+.wrap{max-width:1200px;margin:auto;padding:22px 16px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;color:var(--gold2);margin-top:9px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button,.btn{background:#29251d;border:1px solid #6f5b30;color:var(--gold2);padding:10px 14px;border-radius:9px;cursor:pointer;font-weight:bold}button.active,button.primary{background:var(--gold);color:#17130a;border-color:var(--gold)}button.danger{color:#ffaaaa;border-color:#784444;background:#2a1919}button.small{padding:6px 9px;font-size:12px}
+section{display:none}section.active{display:block}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}h2{font-size:19px;color:var(--gold2);margin:0 0 12px}
+input,select,textarea{width:100%;padding:11px;background:#101012;border:1px solid #48413a;border-radius:8px;color:#fff;font:inherit;margin:5px 0 12px}
+label{font-size:13px;color:#d7cba9}.gridform{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:11px;border-bottom:1px solid #38332c;text-align:right;font-size:13px}th{color:var(--gold2);background:#211e19} .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
+.muted{color:var(--muted);font-size:12px}.empty{padding:24px;text-align:center;color:var(--muted)}
+.actions{display:flex;gap:6px;flex-wrap:wrap}.notice{background:#242016;border:1px solid #66552e;color:#e6d7ad;padding:12px;border-radius:10px;font-size:13px;line-height:1.7;margin-bottom:14px}
+@media(max-width:600px){header{padding:18px 16px}h1{font-size:20px}.wrap{padding:15px 10px}button{padding:9px 11px}}
+</style>
+</head>
+<body>
+<header><div><h1>مستر محمد أشرف</h1><p>منصة متابعة طلاب مادة التاريخ</p></div><div class="muted">لوحة إدارة محلية • أسود وذهبي</div></header>
+<div class="wrap">
+<div class="notice">هذه نسخة تعمل على هذا الجهاز فقط وتحفظ البيانات داخل المتصفح. لا تمسح بيانات المتصفح أو تستخدم وضع التصفح الخفي حتى لا تفقد السجلات. لا توجد مزامنة تلقائية بين الأجهزة.</div>
+<div class="stats">
+<div class="stat"><small>إجمالي الطلاب</small><strong id="sStudents">0</strong></div>
+<div class="stat"><small>حضور اليوم</small><strong id="sPresent">0</strong></div>
+<div class="stat"><small>غياب اليوم</small><strong id="sAbsent">0</strong></div>
+<div class="stat"><small>إجمالي المدفوعات</small><strong id="sPaid">0 ج</strong></div>
+</div>
+<nav>
+<button class="active" data-tab="students">الطلاب</button><button data-tab="attendance">الحضور والغياب</button><button data-tab="grades">الدرجات والامتحانات</button><button data-tab="payments">المدفوعات</button><button data-tab="reports">التقارير</button>
+</nav>
+<section id="students" class="active">
+<div class="head"><h2>إدارة الطلاب</h2><button class="primary" onclick="showStudentForm()">+ إضافة طالب</button></div>
+<div id="studentForm" class="card" style="display:none;margin-bottom:14px"><h2>بيانات الطالب</h2><input type="hidden" id="editId">
+<div class="gridform">
+<div><label>اسم الطالب</label><input id="stName" placeholder="اسم الطالب"></div>
+<div><label>المرحلة والصف الدراسي</label><select id="stClass">
+<option value="">اختر الصف الدراسي</option>
+<optgroup label="المرحلة الابتدائية">
+<option>أولى ابتدائي</option><option>تانية ابتدائي</option><option>تالتة ابتدائي</option><option>رابعة ابتدائي</option><option>خامسة ابتدائي</option><option>سادسة ابتدائي</option>
+</optgroup>
+<optgroup label="المرحلة الإعدادية">
+<option>أولى إعدادي</option><option>تانية إعدادي</option><option>تالتة إعدادي</option>
+</optgroup>
+<optgroup label="المرحلة الثانوية">
+<option>أولى ثانوي</option><option>تانية ثانوي</option><option>تالتة ثانوي</option>
+</optgroup></select></div>
+<div><label>اسم ولي الأمر</label><input id="stParent" placeholder="اسم ولي الأمر"></div>
+<div><label>رقم واتساب ولي الأمر</label><input id="stPhone" placeholder="مثال: 2010xxxxxxxx"></div>
+<div><label>المجموعة</label><select id="stGroup">
+<option value="">اختر المجموعة</option>
+<option>العاشر</option><option>الرضوان</option><option>زيدان سند</option><option>الشادر</option><option>القنطرة</option>
+</select></div>
+</div><div class="actions"><button class="primary" onclick="saveStudent()">حفظ الطالب</button><button onclick="hideStudentForm()">إلغاء</button></div></div>
+<input id="studentSearch" placeholder="ابحث باسم الطالب أو المجموعة..." oninput="renderStudents()">
+<div class="tablewrap"><table><thead><tr><th>الطالب</th><th>الصف</th><th>المجموعة</th><th>ولي الأمر</th><th>واتساب</th><th>إجراءات</th></tr></thead><tbody id="studentsRows"></tbody></table></div>
+</section>
+<section id="attendance">
+<div class="head"><h2>تسجيل الحضور والغياب</h2><input type="date" id="attDate" style="max-width:190px"></div>
+<div class="tablewrap"><table><thead><tr><th>الطالب</th><th>المجموعة</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="attendanceRows"></tbody></table></div>
+</section>
+<section id="grades">
+<h2>الدرجات والامتحانات</h2><div class="card">
+<div class="gridform"><div><label>الطالب</label><select id="gradeStudent"></select></div><div><label>نوع التقييم</label><select id="gradeType"><option>درجة الشيت</option><option>امتحان شهري</option><option>امتحان أسبوعي</option></select></div><div><label>اسم / شهر الامتحان</label><input id="gradeLabel" placeholder="مثال: امتحان شهر ديسمبر"></div><div><label>الدرجة</label><input id="gradeScore" type="number" min="0" placeholder="الدرجة التي حصل عليها"></div><div><label>من</label><input id="gradeMax" type="number" min="1" value="100"></div></div><button class="primary" onclick="addGrade()">حفظ الدرجة</button></div>
+<div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>الطالب</th><th>التقييم</th><th>الاسم</th><th>الدرجة</th><th>التاريخ</th><th>إجراء</th></tr></thead><tbody id="gradesRows"></tbody></table></div>
+</section>
+<section id="payments">
+<h2>المدفوعات</h2><div class="card"><div class="gridform"><div><label>الطالب</label><select id="payStudent"></select></div><div><label>المبلغ المدفوع (جنيه)</label><input id="payAmount" type="number" min="0" placeholder="المبلغ"></div><div><label>البيان</label><input id="payNote" placeholder="اشتراك شهر..."></div><div><label>إجمالي المطلوب (اختياري)</label><input id="payDue" type="number" min="0" placeholder="إجمالي الاشتراك"></div></div><button class="primary" onclick="addPayment()">تسجيل الدفعة</button></div>
+<div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>الطالب</th><th>المدفوع</th><th>المطلوب</th><th>المتبقي</th><th>البيان</th><th>التاريخ</th><th>إجراء</th></tr></thead><tbody id="paymentsRows"></tbody></table></div>
+</section>
+<section id="reports"><h2>تقارير ومراسلة ولي الأمر</h2><div class="card"><label>اختر الطالب</label><select id="reportStudent" onchange="renderReport()"></select><div id="reportContent" class="muted">اختر طالبًا لعرض ملخصه.</div></div></section>
+</div>
+<script>
+const KEY='mohamed_ashraf_history_platform_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"students":[],"attendance":{},"grades":[],"payments":[]}');
+const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
+$('attDate').value=today();
+function save(){localStorage.setItem(KEY,JSON.stringify(db));refresh()}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function student(id){return db.students.find(s=>s.id===id)}
+function refresh(){renderStudents();renderAttendance();renderGrades();renderPayments();fillSelects();renderStats();renderReport()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('section').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')});
+function showStudentForm(s=null){$('studentForm').style.display='block';$('editId').value=s?.id||'';$('stName').value=s?.name||'';$('stClass').value=s?.cls||'';$('stParent').value=s?.parent||'';$('stPhone').value=s?.phone||'';$('stGroup').value=s?.group||''}
+function hideStudentForm(){$('studentForm').style.display='none'}
+function saveStudent(){let name=$('stName').value.trim();if(!name)return alert('اكتب اسم الطالب أولاً');let id=$('editId').value;let data={id:id||String(Date.now()),name,cls:$('stClass').value.trim(),parent:$('stParent').value.trim(),phone:$('stPhone').value.replace(/\D/g,''),group:$('stGroup').value.trim()};if(id)db.students=db.students.map(s=>s.id===id?data:s);else db.students.push(data);hideStudentForm();save()}
+function renderStudents(){let q=$('studentSearch').value.toLowerCase();let arr=db.students.filter(s=>(s.name+s.group+s.cls).toLowerCase().includes(q));$('studentsRows').innerHTML=arr.length?arr.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.cls)}</td><td>${esc(s.group)}</td><td>${esc(s.parent)}</td><td>${esc(s.phone)}</td><td><div class="actions"><button class="small" onclick="showStudentForm(student('${s.id}'))">تعديل</button><button class="small danger" onclick="delStudent('${s.id}')">حذف</button></div></td></tr>`).join(''):'<tr><td colspan="6" class="empty">لا يوجد طلاب بعد.</td></tr>'}
+function delStudent(id){if(confirm('حذف الطالب وكل سجلاته؟')){db.students=db.students.filter(s=>s.id!==id);db.grades=db.grades.filter(x=>x.sid!==id);db.payments=db.payments.filter(x=>x.sid!==id);Object.values(db.attendance).forEach(day=>delete day[id]);save()}}
+function renderAttendance(){let date=$('attDate').value||today(),day=db.attendance[date]||{};$('attendanceRows').innerHTML=db.students.length?db.students.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.group)}</td><td>${day[s.id]||'غير مسجل'}</td><td><div class="actions"><button class="small" onclick="mark('${s.id}','حاضر')">حاضر</button><button class="small danger" onclick="mark('${s.id}','غائب')">غائب</button></div></td></tr>`).join(''):'<tr><td colspan="4" class="empty">أضف الطلاب أولاً.</td></tr>'}
+function mark(id,status){let d=$('attDate').value||today();db.attendance[d]??={};db.attendance[d][id]=status;save()}
+$('attDate').onchange=renderAttendance;
+function fillSelects(){['gradeStudent','payStudent','reportStudent'].forEach(id=>{let old=$(id).value;$(id).innerHTML=db.students.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');if(student(old))$(id).value=old})}
+function addGrade(){let sid=$('gradeStudent').value,score=Number($('gradeScore').value),max=Number($('gradeMax').value);if(!sid||!$('gradeScore').value||max<=0||score<0||score>max)return alert('راجع الطالب والدرجة والدرجة النهائية');db.grades.unshift({id:Date.now(),sid,type:$('gradeType').value,label:$('gradeLabel').value,score,max,date:today()});$('gradeScore').value='';$('gradeLabel').value='';save()}
+function renderGrades(){$('gradesRows').innerHTML=db.grades.length?db.grades.map(g=>`<tr><td>${esc(student(g.sid)?.name||'طالب محذوف')}</td><td>${esc(g.type)}</td><td>${esc(g.label)}</td><td>${g.score} / ${g.max}</td><td>${g.date}</td><td><button class="small danger" onclick="delRecord('grades',${g.id})">حذف</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">لا توجد درجات مسجلة.</td></tr>'}
+function addPayment(){let sid=$('payStudent').value,amount=Number($('payAmount').value);if(!sid||!$('payAmount').value||amount<=0)return alert('اختر الطالب واكتب مبلغاً صحيحاً');db.payments.unshift({id:Date.now(),sid,amount,due:Number($('payDue').value)||0,note:$('payNote').value,date:today()});$('payAmount').value='';$('payNote').value='';$('payDue').value='';save()}
+function renderPayments(){$('paymentsRows').innerHTML=db.payments.length?db.payments.map(p=>`<tr><td>${esc(student(p.sid)?.name||'طالب محذوف')}</td><td>${p.amount} ج</td><td>${p.due||'—'}</td><td>${p.due?Math.max(0,p.due-p.amount)+' ج':'—'}</td><td>${esc(p.note)}</td><td>${p.date}</td><td><button class="small danger" onclick="delRecord('payments',${p.id})">حذف</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">لا توجد مدفوعات.</td></tr>'}
+function delRecord(type,id){if(confirm('تأكيد الحذف؟')){db[type]=db[type].filter(x=>x.id!==id);save()}}
+function renderStats(){let day=db.attendance[today()]||{};$('sStudents').textContent=db.students.length;$('sPresent').textContent=Object.values(day).filter(x=>x==='حاضر').length;$('sAbsent').textContent=Object.values(day).filter(x=>x==='غائب').length;$('sPaid').textContent=db.payments.reduce((a,p)=>a+p.amount,0)+' ج'}
+function renderReport(){let s=student($('reportStudent').value);if(!s){$('reportContent').innerHTML='اختر طالبًا لعرض ملخصه.';return}let grades=db.grades.filter(g=>g.sid===s.id),paid=db.payments.filter(p=>p.sid===s.id).reduce((a,p)=>a+p.amount,0),abs=Object.values(db.attendance).filter(d=>d[s.id]==='غائب').length,pres=Object.values(db.attendance).filter(d=>d[s.id]==='حاضر').length;let msg=`السلام عليكم، نحيطكم علماً بمتابعة الطالب ${s.name}. الحضور: ${pres}، الغياب: ${abs}، إجمالي المدفوع: ${paid} جنيه. الدرجات: ${grades.map(g=>g.type+' '+g.label+': '+g.score+'/'+g.max).join('؛ ')||'لا توجد درجات مسجلة'}.`;let phone=s.phone||'';if(phone.startsWith('0'))phone='20'+phone.slice(1);$('reportContent').innerHTML=`<p><b>الطالب:</b> ${esc(s.name)} | <b>ولي الأمر:</b> ${esc(s.parent)}</p><p>الحضور: ${pres} | الغياب: ${abs} | المدفوع: ${paid} جنيه</p><p><b>الدرجات:</b> ${grades.length?grades.map(g=>esc(g.type+' – '+g.label+': '+g.score+'/'+g.max)).join('<br>'):'لا توجد درجات مسجلة'}</p><button class="primary" onclick="window.open('https://wa.me/${esc(phone)}?text='+encodeURIComponent(${JSON.stringify(msg)}),'_blank')">مراسلة ولي الأمر عبر واتساب</button><p class="muted">يفتح واتساب برسالة جاهزة؛ راجعها قبل الإرسال.</p>`}
+refresh();
+</script>
+</body></html>
